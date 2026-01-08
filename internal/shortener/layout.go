@@ -31,7 +31,6 @@ func (props layout) New() Node {
 				Link(Rel("proconnect"), Href("https://fonts.googleapis.com")),
 				Link(Rel("preconnect"), Href("https://fonts.gstatic.com"), Attr("crossorigin", "")),
 				Link(Href("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"), Rel("stylesheet")),
-				Link(Href("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"), Rel("stylesheet")),
 				Raw(helpers.Importmap()),
 				Script(Src(assets.Manager.Path("/public/basecoatui.js")), Defer()),
 				Script(Src(assets.Manager.Path("/public/htmx.js")), Defer()),

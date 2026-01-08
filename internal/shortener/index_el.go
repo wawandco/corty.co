@@ -1,6 +1,7 @@
 package shortener
 
 import (
+	lucide "github.com/eduardolat/gomponents-lucide"
 	. "maragu.dev/gomponents"
 	hx "maragu.dev/gomponents-htmx"
 	. "maragu.dev/gomponents/html"
@@ -40,9 +41,8 @@ func indexEl() Node {
 					Class("relative flex flex-col sm:flex-row w-full bg-white dark:bg-slate-800 rounded-xl p-2 shadow-xl border border-slate-200 dark:border-slate-700"),
 					Div(
 						Class("flex-1 flex items-center px-3 h-14"),
-						Span(
-							Class("material-symbols-outlined text-slate-400 text-[22px] mr-3"),
-							Text("link"),
+						lucide.Link2(
+							Class("text-slate-400 text-[22px] mr-3"),
 						),
 						Input(
 							Name("long-url"),
@@ -69,17 +69,15 @@ func indexEl() Node {
 				Class("flex flex-wrap justify-center items-center gap-x-4 gap-y-3 mt-6"),
 				Div(
 					Class("flex items-center gap-2 px-4 py-1.5 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300 rounded-full border border-green-200 dark:border-green-800 text-sm font-bold"),
-					Span(
-						Class("material-symbols-outlined text-[18px]"),
-						Text("savings"),
+					lucide.PiggyBank(
+						Class("size-6"),
 					),
 					Text("100% Free Forever"),
 				),
 				Div(
 					Class("flex items-center gap-2 px-4 py-1.5 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 rounded-full border border-blue-200 dark:border-blue-800 text-sm font-bold"),
-					Span(
-						Class("material-symbols-outlined text-[18px]"),
-						Text("no_accounts"),
+					lucide.UserRoundX(
+						Class("size-5"),
 					),
 					Text("No Registration Required"),
 				),

@@ -4,6 +4,7 @@ import (
 	"cortyco/internal/system/models"
 	"fmt"
 
+	lucide "github.com/eduardolat/gomponents-lucide"
 	. "maragu.dev/gomponents"
 	hx "maragu.dev/gomponents-htmx"
 	. "maragu.dev/gomponents/html"
@@ -23,10 +24,7 @@ func resultEl(url models.URL) Node {
 					Class("flex items-start gap-4 flex-1 min-w-0"),
 					Div(
 						Class("hidden sm:flex shrink-0 size-12 rounded-lg bg-slate-100 dark:bg-slate-700 items-center justify-center text-slate-600 dark:text-slate-300"),
-						Span(
-							Class("material-symbols-outlined"),
-							Text("qr_code_2"),
-						),
+						lucide.QrCode(),
 					),
 					Div(
 						Class("flex flex-col gap-1 min-w-0 w-full"),
@@ -54,9 +52,8 @@ func resultEl(url models.URL) Node {
 					Button(
 						Attr("onclick", "copy('"+shortenURL+"')"),
 						Class("relative cursor-pointer flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-bold bg-[#2547f4]/10 hover:bg-[#2547f4]/20 text-[#2547f4] transition-colors"),
-						Span(
-							Class("material-symbols-outlined text-[18px]"),
-							Text("content_copy"),
+						lucide.Copy(
+							Class("text-[18px]"),
 						),
 						Span(
 							Text("Copy"),
