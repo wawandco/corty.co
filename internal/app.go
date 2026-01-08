@@ -51,6 +51,7 @@ func New() (http.Handler, string) {
 	r.HandleFunc("GET /{$}", shortener.Index)
 	r.HandleFunc("POST /short", shortener.ShortURL)
 	r.HandleFunc("GET /{code}", opener.OpenURL)
+	r.HandleFunc("GET /qr/{code}", shortener.GenerateQRCode)
 
 	r.Folder(assets.Manager.HandlerPattern(), assets.Manager)
 	return r.Handler(), r.Addr()

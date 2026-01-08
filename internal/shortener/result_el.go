@@ -50,6 +50,18 @@ func resultEl(url models.URL) Node {
 				Div(
 					Class("flex items-center gap-2 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-700"),
 					Button(
+						Attr("onclick", "downloadQR('"+url.Shorten+"')"),
+						Class("relative cursor-pointer flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-bold bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 transition-colors"),
+						lucide.Download(
+							Class("text-[18px]"),
+						),
+						Span(
+							lucide.QrCode(
+								Class("size-7"),
+							),
+						),
+					),
+					Button(
 						Attr("onclick", "copy('"+shortenURL+"')"),
 						Class("relative cursor-pointer flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-bold bg-[#2547f4]/10 hover:bg-[#2547f4]/20 text-[#2547f4] transition-colors"),
 						lucide.Copy(
@@ -76,6 +88,19 @@ func resultEl(url models.URL) Node {
 				setTimeout(() => {
 					tooltip.style.opacity = 0;
 				}, 1000);
+			}
+
+			function downloadQR(code) {
+				try {
+					const link = document.createElement('a');
+					link.href = '/qr/' + code;
+					link.download = 'qrcode-' + code + '.png';
+					document.body.appendChild(link);
+					link.click();
+					document.body.removeChild(link);
+				} catch (error) {
+					console.error('Failed to download QR code:', error);
+				}
 			}`,
 		)),
 	)

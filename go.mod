@@ -7,6 +7,7 @@ require (
 	github.com/gofrs/uuid/v5 v5.0.0
 	github.com/leapkit/core v1.5.1
 	github.com/mattn/go-sqlite3 v1.14.32
+	github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e
 	github.com/wawandco/gomui v0.0.0-20251227041441-9de2b05629cd
 	go.leapkit.dev/core v0.1.13
 	maragu.dev/gomponents v1.2.0
