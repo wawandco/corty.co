@@ -3,6 +3,8 @@ Corty.co
 
 Corty.co is a tiny and Open Source URL shortener service written in Go.
 
+![App](app.png)
+
 Tools
 --------
 - [Go 1.24+](https://golang.org/dl/)
